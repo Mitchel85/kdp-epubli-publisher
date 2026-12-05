@@ -22,7 +22,7 @@ flowchart LR
 
 ---
 
-## Der Clou: Buch-Abhängigkeitsgraph (Roter Faden als Code)
+## EAM-Vibes :-): Der Buch-Abhängigkeitsgraph (Roter Faden als Code)
 
 Das größte Problem beim Schreiben langer Bücher mit KI ist nicht der erste Entwurf — sondern die **Konsistenz über 150–300 Seiten**: Figuren oder Fallbeispiele widersprechen sich plötzlich, Konzepte werden doppelt erklärt, gestrichene Arbeitstitel tauchen in Kapitel 7 wieder auf oder die Anrede springt von „Sie“ auf „Du“.
 
