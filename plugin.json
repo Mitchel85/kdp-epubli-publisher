@@ -1,7 +1,8 @@
 {
   "name": "kdp-epubli-publisher",
   "displayName": "KDP & epubli Self-Publishing Suite",
-  "description": "End-to-End Self-Publishing-Plugin für Sach-, Fach- und Ratgeberbücher (themenneutral): vom Markdown-Manuskript über druckfertige KDP- (Taschenbuch, Hardcover, EPUB 3) und epubli-Dateien (DIN A5 / VLB / Buchhandel) bis zu Amazon A+ Content, Amazon Ads, KDP-Select-Strategie und LinkedIn-Karussells.",
+  "description": "End-to-End Self-Publishing-Plugin für Sach-, Fach-, Ratgeber- und Themenbücher (themenneutral): vom Markdown-Manuskript über druckfertige KDP- (Taschenbuch, Hardcover, EPUB 3) und epubli-Dateien (DIN A5 / VLB / Buchhandel) bis zu Amazon A+ Content, Amazon Ads, KDP-Select-Strategie und LinkedIn-Karussells.",
+  "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Lege ein neues Buchprojekt mit book_config.json und Kapitelstruktur für Amazon KDP und epubli an",
     "Baue aus meinen Markdown-Kapiteln das KDP-Taschenbuch (6x9), Hardcover, EPUB 3 und die epubli-DIN-A5-Ausgabe",

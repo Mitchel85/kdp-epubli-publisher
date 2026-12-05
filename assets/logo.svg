@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#0F172A"/>
+  <rect x="6" y="6" width="116" height="116" rx="22" stroke="#14B8A6" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Open book pages -->
+  <path d="M26 42C26 38.686 28.686 36 32 36H56C60.418 36 64 39.582 64 44V94C64 90.686 61.314 88 58 88H32C28.686 88 26 85.314 26 82V42Z" fill="#1E293B" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M102 42C102 38.686 99.314 36 96 36H72C67.582 36 64 39.582 64 44V94C64 90.686 66.686 88 70 88H96C99.314 88 102 85.314 102 82V42Z" fill="#1E293B" stroke="#14B8A6" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Text lines left page -->
+  <line x1="35" y1="50" x2="54" y2="50" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="35" y1="60" x2="54" y2="60" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+  <line x1="35" y1="70" x2="49" y2="70" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+  <!-- Growth / marketing chart right page -->
+  <polyline points="73,74 81,66 87,70 95,54" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="88,54 95,54 95,61" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top accent badge -->
+  <circle cx="64" cy="24" r="5" fill="#F59E0B"/>
+</svg>
