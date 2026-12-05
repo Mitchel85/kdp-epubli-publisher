@@ -11,7 +11,8 @@ Ein **komplett themenneutrales Antigravity-Plugin** für deutsch- und englischsp
 
 ```mermaid
 flowchart LR
-    A["Idee & book_config.json<br/>+ kapitel/*.md"] --> B["kdp-epubli-book-builder<br/>Lektorat & Build-Pipeline"]
+    A["Idee, book_config.json<br/>& book_graph.json"] --> G["Buch-Abhängigkeitsgraph<br/>Blast-Radius · Sperrliste · Wortbudget"]
+    G --> B["kdp-epubli-book-builder<br/>Lektorat & Build-Pipeline"]
     B --> C1["Amazon KDP<br/>Taschenbuch 6×9 · Hardcover · EPUB 3"]
     B --> C2["epubli (Buchhandel / VLB)<br/>DIN A5 Softcover · GPSR-Impressum"]
     C1 --> D["kdp-epubli-marketing<br/>A+ Content · Amazon Ads · LinkedIn"]
@@ -65,7 +66,8 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 
 | Ziel | Copy-Paste-Prompt für Antigravity |
 |---|---|
-| **Neues Buch starten** | *„Nutze `kdp-epubli-book-builder` und lege mir in diesem Ordner ein neues Buchprojekt zum Thema **[DEIN THEMA]** mit `book_config.json` und Beispielkapiteln an.“* |
+| **Neues Buch starten** | *„Nutze `kdp-epubli-book-builder` und lege mir in diesem Ordner ein neues Buchprojekt zum Thema **[DEIN THEMA]** mit `book_config.json`, `book_graph.json` und Beispielkapiteln an.“* |
+| **Roter Faden & Blast-Radius prüfen** | *„Aktualisiere meinen Buch-Abhängigkeitsgraphen (`graph_tool.py render`), prüfe alle Kapitel gegen Sperrliste, Anrede & Reihenfolge (`validate`) und zeige mir den Blast-Radius für **[KONZEPT/FIGUR/KAPITEL]** (`impact`).“* |
 | **Druckdateien & eBook bauen** | *„Führe mit `kdp-epubli-book-builder` das Lektorat/Preflight durch und baue mein KDP-Taschenbuch (6×9), Hardcover, Kindle-EPUB 3 und das Wrap-Around-Cover.“* |
 | **In den deutschen Buchhandel (Thalia & Co.)** | *„Erstelle mit `kdp-epubli-book-builder` zusätzlich die epubli-DIN-A5-Ausgabe inkl. korrektem GPSR-/neopubli-Impressum und epubli-Cover (Barcode links).“* |
 | **Amazon A+ Content & Ads aufsetzen** | *„Nutze `kdp-epubli-marketing`: Berechne meinen Break-even-ACOS, baue alle 5 Amazon-A+-Module (`970×300` & `970×600`) und entwirf mein 3-Stufen-Amazon-Ads-Setup inkl. Negativ-Keywords.“* |
@@ -75,7 +77,8 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 
 ## Was genau steckt im Plugin?
 
-### 1. Skill `kdp-epubli-book-builder` — Buchbau & Produktion
+### 1. Skill `kdp-epubli-book-builder` — Buchbau, Abhängigkeitsgraph & Produktion
+- **Buch-Abhängigkeitsgraph (`book_graph.json` + `graph_tool.py`):** Der rote Faden als Code — modelliert alle Kapitel, Leitkonzepte/Metaphern, Fallbeispiele/Romanfiguren, verbindliche Entscheidungen und eine **Altlasten-Sperrliste**. Berechnet vor jeder Änderung den **Blast-Radius** (`impact`), rendert automatisch ein visuelles **Mermaid- & Wortbudget-Cockpit** (`DEPENDENCY_GRAPH.md`) und prüft automatisiert **Sperrliste, Anrede-Konsistenz (`Sie`/`Du`/`none`) und Einführungsreihenfolge** (`INTRODUCES` vor `USES`/`EXTENDS`).
 - **Single Source of Truth:** Alles entsteht aus `kapitel/*.md` + einer zentralen `book_config.json` — keine doppelte Pflege in Word.
 - **Alle Zielformate aus einer Pipeline:**
   - **Amazon KDP Taschenbuch** (6 × 9 in, PDF/A ohne Lesezeichen)

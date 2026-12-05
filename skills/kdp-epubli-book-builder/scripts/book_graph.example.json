@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "title": "Mein Buchtitel",
+    "subtitle": "Der klare Untertitel mit Nutzenversprechen",
+    "version": "1.0.0",
+    "last_updated": "2026-01-01",
+    "target_word_count": 25000,
+    "salutation_mode": "Sie",
+    "salutation_note": "Sie (klar, direkt, praxisnah auf Augenhöhe — zulässige Modi: 'Sie', 'Du' oder 'none')",
+    "word_budget_tolerance_pct": 25
+  },
+  "nodes": [
+    {
+      "id": "CHAP_00",
+      "type": "chapter",
+      "part": "Einleitung",
+      "title": "Einleitung: Ausgangslage, Versprechen & Fahrplan",
+      "target_words": 1800,
+      "status": "draft",
+      "file": "kapitel/00_titelei_impressum_einleitung.md",
+      "summary": "Problemaufriss, Zielgruppe, Leitkonzept und Vorstellung des durchgehenden Fallbeispiels."
+    },
+    {
+      "id": "CHAP_01",
+      "type": "chapter",
+      "part": "Teil 1 — Grundlagen",
+      "title": "Kapitel 1: Fundamente & Kernprinzip",
+      "target_words": 3500,
+      "status": "planned",
+      "file": "kapitel/01_kapitel_eins.md",
+      "summary": "Erarbeitet die Grundlagen und führt das erste Praxis-Werkzeug ein."
+    },
+    {
+      "id": "CHAP_02",
+      "type": "chapter",
+      "part": "Teil 2 — Umsetzung",
+      "title": "Kapitel 2: Schritt-für-Schritt-Praxis",
+      "target_words": 4000,
+      "status": "planned",
+      "file": "kapitel/02_kapitel_zwei.md",
+      "summary": "Wendet Leitkonzept und Fallbeispiel konkret in der Praxis an."
+    },
+    {
+      "id": "META_LEITBILD",
+      "type": "metaphor",
+      "title": "Zentrales Leitbild / Kernmetapher",
+      "rule": "Wird einmalig in der Einleitung erklärt und in späteren Kapiteln ohne Wiederholungsschleife genutzt."
+    },
+    {
+      "id": "CASE_HAUPTBEISPIEL",
+      "type": "use_case",
+      "title": "Durchgehendes Fallbeispiel (oder Hauptfigur im Roman)",
+      "rule": "Einheitlicher Name, konsistente Rahmenbedingungen/Zahlen über alle Kapitel hinweg — wächst Schritt für Schritt mit."
+    },
+    {
+      "id": "ART_CHECKLISTE",
+      "type": "artifact",
+      "title": "Praxis-Checkliste / Vorlage",
+      "rule": "Wird in Kapitel 1 eingeführt, in Kapitel 2 erweitert und im Anhang komplett zusammengefasst."
+    },
+    {
+      "id": "DEC_STIL",
+      "type": "decision",
+      "title": "Verbindliche Stil- & Faktenentscheidung",
+      "rule": "Keine überzogenen Versprechen; durchgehende Anrede gemäß salutation_mode; einheitliche Schreibweise aller Fachbegriffe."
+    },
+    {
+      "id": "FORBID_ALTLASTEN",
+      "type": "discarded",
+      "title": "Gestrichene Arbeitstitel, alte Beispielnamen & verworfene Begriffe",
+      "forbidden_terms": [
+        "Alter Arbeitstitel",
+        "Verworfener Beispielname",
+        "TODO",
+        "PLATZHALTER"
+      ],
+      "rule": "Diese Begriffe wurden verworfen oder sind Entwurfsreste und dürfen in keinem finalen Kapitel auftauchen."
+    }
+  ],
+  "edges": [
+    {
+      "from": "CHAP_00",
+      "to": "META_LEITBILD",
+      "type": "INTRODUCES",
+      "note": "Erstmalige Erklärung des Leitbilds"
+    },
+    {
+      "from": "CHAP_00",
+      "to": "CASE_HAUPTBEISPIEL",
+      "type": "INTRODUCES",
+      "note": "Vorstellung von Ausgangslage und Kennzahlen/Figuren"
+    },
+    {
+      "from": "CHAP_01",
+      "to": "META_LEITBILD",
+      "type": "USES",
+      "note": "Greift das Leitbild als Orientierung auf"
+    },
+    {
+      "from": "CHAP_01",
+      "to": "ART_CHECKLISTE",
+      "type": "INTRODUCES",
+      "note": "Führt die Basis-Checkliste ein"
+    },
+    {
+      "from": "CHAP_02",
+      "to": "CASE_HAUPTBEISPIEL",
+      "type": "EXTENDS",
+      "note": "Führt das Fallbeispiel in die Umsetzung"
+    },
+    {
+      "from": "CHAP_02",
+      "to": "ART_CHECKLISTE",
+      "type": "EXTENDS",
+      "note": "Erweitert die Checkliste um Praxis-Schritte"
+    },
+    {
+      "from": "CHAP_02",
+      "to": "CHAP_01",
+      "type": "DEPENDS_ON",
+      "note": "Baut direkt auf den Grundlagen aus Kapitel 1 auf"
+    }
+  ]
+}
