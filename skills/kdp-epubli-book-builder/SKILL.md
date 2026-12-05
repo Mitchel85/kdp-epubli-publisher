@@ -77,9 +77,9 @@ Bevor das Buch bei KDP oder epubli landet, prüfe in dieser Reihenfolge:
 3. Druck-PDF exportieren (0 Bookmarks, PDF/A):
    - **Windows (Word COM, aktualisiert TOC):** `powershell -ExecutionPolicy Bypass -File scripts/export_print_pdf.ps1 -DocxPath build/<slug>_KDP_PRINT.docx -PdfPath build/<slug>_KDP_PRINT.pdf`
    - **macOS / Linux (LibreOffice + `pypdf`):** `bash scripts/export_print_pdf.sh build/<slug>_KDP_PRINT.docx build/<slug>_KDP_PRINT.pdf`
-4. Exakte Seitenzahl `EXACT_PAGES` ablesen → KDP rundet ungerade Seitenzahlen automatisch auf die nächste gerade Zahl auf!
-5. Taschenbuch-Umschlag exakt auf `pages_even` bauen:
-   `python scripts/build_wraparound_cover.py --config book_config.json --mode kdp_paperback --pages <EXACT_PAGES>`
+   - **WICHTIG (Renderer-Pinning):** Word (Windows) und LibreOffice (macOS/Linux) nutzen unterschiedliche Schriftmetriken und Silbentrennungs-Engines — dieselbe `.docx` ergibt auf beiden Systemen oft leicht unterschiedliche Seitenzahlen! Deshalb pro Buchprojekt **einen festen Renderer (`pdf_renderer` in `book_config.json`) pinnen** und nach jedem Export auf einer anderen Maschine/anderem Renderer **zwingend das Cover neu bauen**.
+4. Taschenbuch-Umschlag **direkt aus der finalen Druck-PDF** bauen (liest `EXACT_PAGES` automatisch per `pypdf` aus und rundet ungerade Seitenzahlen wie KDP auf die nächste gerade Zahl auf):
+   `python scripts/build_wraparound_cover.py --config book_config.json --mode kdp_paperback --pdf build/<slug>_KDP_PRINT.pdf`
    - Prüft die PDF-Seitengröße per `pypdf` auf `±0.000 in` Abweichung (`12.25 + spine_in × 9.25 in`).
    - Hält das KDP-Barcodefeld (`2,0 × 1,2 in` unten rechts auf der Rückseite, `0,25 in` Rand) transparent frei.
    - **Visuelle Kontrolle:** Generiertes Preview-PNG immer per Bild-Ansicht prüfen!

@@ -53,6 +53,6 @@ Wenn du den Nutzer bei einem konkreten Buchprojekt begleitest, halte dich strikt
 4. **Keine Daten erfinden:** Niemals Autorennamen, Adressen, E-Mails, ISBNs, ASINs, Preise oder Impressumsangaben raten — immer aus `book_config.json` lesen oder gezielt beim Nutzer erfragen.
 5. **Mitgelieferte Skripte nutzen:** Vor dem Neuschreiben eigener Konverter immer die fertigen, konfigurierbaren Vorlagen in `skills/*/scripts/` verwenden.
 6. **Harte technische Guardrails:**
-   - Druck-PDFs immer **ohne Lesezeichen** (`CreateBookmarks = 0`) exportieren und Seitenzahl vor der Buchrücken-Berechnung direkt aus der finalen PDF auslesen.
+   - Druck-PDFs immer **ohne Lesezeichen** (`CreateBookmarks = 0`) exportieren, pro Buch **einen festen PDF-Renderer pinnen** (Word Windows *oder* LibreOffice macOS/Linux — verschiedene Renderer ändern Zeilenumbruch & Seitenzahl) und das KDP-Cover direkt per `--pdf <druck.pdf>` aus der finalen PDF bauen.
    - Barcode-Seite nie verwechseln: **Amazon KDP = rechts unten**, **epubli = links unten** (+ GPSR- & neopubli-Impressumspflichten bei epubli).
    - Vor dem Start von Amazon Ads immer zuerst den **Break-even-ACOS** berechnen und die Produktseite (Beschreibung, Kategorien, A+ Content) fertigstellen.

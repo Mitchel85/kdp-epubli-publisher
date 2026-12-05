@@ -6,6 +6,7 @@ Modi:
   3. epubli_a5     : DIN A5 (148 x 210 mm), 3 mm Beschnitt, Barcode unten LINKS (52 x 32 mm frei)
 
 Aufruf:
+  python build_wraparound_cover.py --config book_config.json --mode kdp_paperback --pdf build/mein_buch_KDP_PRINT.pdf
   python build_wraparound_cover.py --config book_config.json --mode kdp_paperback --pages 171
   python build_wraparound_cover.py --config book_config.json --mode kdp_hardcover --width-in 14.151 --height-in 10.417 --spine-in 0.576
   python build_wraparound_cover.py --config book_config.json --mode epubli_a5 --width-mm 313 --height-mm 216 --spine-mm 11
@@ -50,7 +51,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--mode", choices=("kdp_paperback", "kdp_hardcover", "epubli_a5"), required=True)
-    ap.add_argument("--pages", type=int, default=0, help="Seitenzahl (für kdp_paperback)")
+    ap.add_argument("--pdf", default="", help="Finale Druck-PDF: liest EXACT_PAGES direkt per pypdf aus (empfohlen für kdp_paperback)")
+    ap.add_argument("--pages", type=int, default=0, help="Manuelle Seitenzahl (Fallback für kdp_paperback, falls --pdf nicht übergeben wird)")
     ap.add_argument("--paper", choices=("white", "cream"), default="white")
     ap.add_argument("--width-in", type=float, default=0.0)
     ap.add_argument("--height-in", type=float, default=0.0)
@@ -79,8 +81,17 @@ def main():
 
     # Geometrie in pt berechnen
     if args.mode == "kdp_paperback":
-        assert args.pages > 0, "--pages ist für kdp_paperback erforderlich."
-        pages_even = args.pages + (args.pages % 2)
+        exact_pages = args.pages
+        if args.pdf:
+            pdf_path = args.pdf if os.path.isabs(args.pdf) else os.path.join(root, args.pdf)
+            assert os.path.exists(pdf_path), f"Druck-PDF nicht gefunden: {pdf_path}"
+            pdf_pages = len(PdfReader(pdf_path).pages)
+            if args.pages > 0 and args.pages != pdf_pages:
+                print(f"WARNUNG: --pages ({args.pages}) weicht von PDF-Seitenzahl ({pdf_pages}) ab — verwende {pdf_pages} aus {os.path.basename(pdf_path)}!")
+            exact_pages = pdf_pages
+            print(f"EXACT_PAGES aus Druck-PDF gelesen: {exact_pages} ({os.path.basename(pdf_path)})")
+        assert exact_pages > 0, "Bitte --pdf <druck.pdf> (empfohlen) oder --pages <N> für kdp_paperback übergeben."
+        pages_even = exact_pages + (exact_pages % 2)
         per_page = 0.002252 if args.paper == "white" else 0.0025
         spine_in = pages_even * per_page
         W = (0.125 + 6.0 + spine_in + 6.0 + 0.125) * PT_PER_IN

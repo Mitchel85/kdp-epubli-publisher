@@ -9,6 +9,6 @@ Wenn dieses Plugin aktiv ist und der Nutzer an einem Buchprojekt (Amazon KDP, ep
 3. **Mitgelieferte Skripte nutzen:** Vor dem Neuschreiben eigener Konverter immer die fertigen, konfigurierbaren Vorlagen in `skills/kdp-epubli-book-builder/scripts/` und `skills/kdp-epubli-marketing/scripts/` verwenden.
 4. **Technische & strukturelle Pflicht-Checks:**
    - Existiert im Buchprojekt eine `book_graph.json`, vor Änderungen an Konzepten, Beispielen, Figuren oder Kapiteln immer zuerst `graph_tool.py impact <NODE_ID>` (Blast-Radius) und vor jedem Build `graph_tool.py validate` ausführen.
-   - Druck-PDFs immer **ohne Lesezeichen** (`CreateBookmarks = 0`) exportieren und Seitenzahl vor der Buchrücken-Berechnung direkt aus der finalen PDF auslesen.
+   - Druck-PDFs immer **ohne Lesezeichen** (`CreateBookmarks = 0`) exportieren, pro Buch **einen festen PDF-Renderer pinnen** (Word *oder* LibreOffice — nicht zwischen Rechnern/Renderern mischen) und das KDP-Cover immer direkt per `--pdf <druck.pdf>` aus der finalen PDF erzeugen.
    - Barcode-Position strikt trennen: **Amazon KDP = rechts unten auf der Rückseite**, **epubli = links unten auf der Rückseite** (und bei epubli stets GPSR- & neopubli-Impressumspflichten beachten).
    - Vor dem Start von Amazon Ads immer zuerst den **Break-even-ACOS** berechnen und die Produktseite (Beschreibung, Kategorien, A+ Content) fertigstellen.
