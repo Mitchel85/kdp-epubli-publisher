@@ -157,5 +157,10 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 ---
 
 ## Datenschutz & Lizenz
-- **100 % themenneutral & sauber:** Dieses Repository enthält keinerlei persönliche Daten, fremde Buchinhalte, echte ISBNs/ASINs oder feste Benutzerpfade. Alle Buchdaten liegen ausschließlich lokal im eigenen Projektordner des Nutzers.
+- **100 % themenneutral & sauber:** Alle Skills, Vorlagen und Skripte sind frei von fremden Buchinhalten, echten ISBNs/ASINs oder festen Benutzerpfaden. Alle Buchdaten liegen ausschließlich lokal im eigenen Projektordner des Nutzers.
 - **Lizenz:** [MIT License](LICENSE)
+
+---
+
+<sub>Wenn dir das Plugin Zeit spart oder bei deinem Buchprojekt hilft, freue ich mich über einen kleinen Kaffee:</sub><br>
+[![Einen Kaffee spenden](https://img.shields.io/badge/Einen%20Kaffee%20spenden-PayPal-00457C?style=flat-square&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=michaestel%40gmail.com&no_recurring=0&currency_code=EUR)
