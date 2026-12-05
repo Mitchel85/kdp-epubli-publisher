@@ -1,0 +1,75 @@
+{
+  "front_cover_jpg": "cover/front_cover.jpg",
+  "out_dir": "build/aplus",
+  "colors": {
+    "primary": "#0F766E",
+    "accent": "#2DD4BF",
+    "dark": "#0B1320",
+    "slate": "#1E293B"
+  },
+  "module1_hero": {
+    "kicker": "Praxisbuch für deine Zielgruppe",
+    "headline": "Klares Hauptversprechen in einer Zeile",
+    "subline": "Ein prägnanter Satz, welches konkrete Problem das Buch löst und was Leser danach direkt umsetzen können.",
+    "pills": ["Vorteil 1", "Vorteil 2", "Praxisbeispiele", "Checklisten"]
+  },
+  "module2_comparison": {
+    "kicker": "Der bessere Weg",
+    "headline": "Typische Alternativen vs. Ansatz dieses Buchs",
+    "subline": "Warum der bisherige Weg hakt – und wie es einfacher gelingt.",
+    "col1_title": "Bisheriger Weg A",
+    "col1_tag": "Langsam & teuer",
+    "col1_items": ["Nachteil 1", "Nachteil 2", "Nachteil 3"],
+    "col2_title": "Bisheriger Weg B",
+    "col2_tag": "Riskant & unübersichtlich",
+    "col2_items": ["Risiko 1", "Risiko 2", "Risiko 3"],
+    "col3_badge": "Der Weg dieses Buchs",
+    "col3_title": "Dein Buchtitel",
+    "col3_tag": "Klar & sofort umsetzbar",
+    "col3_items": ["Stärke 1", "Stärke 2", "Stärke 3", "Stärke 4"],
+    "footer": "Ehrliche Einordnung, was das Buch leistet – und was bewusst nicht."
+  },
+  "module3_steps": {
+    "kicker": "Klarer Aufbau",
+    "headline": "Schritt für Schritt zum Ergebnis",
+    "steps": [
+      {"badge": "TEIL 1", "title": "Grundlagen", "desc": "Kurzbeschreibung Teil 1."},
+      {"badge": "TEIL 2", "title": "Methode", "desc": "Kurzbeschreibung Teil 2."},
+      {"badge": "TEIL 3", "title": "Praxis", "desc": "Kurzbeschreibung Teil 3."},
+      {"badge": "TEIL 4", "title": "Umsetzung", "desc": "Kurzbeschreibung Teil 4."}
+    ],
+    "footer": "Mit konkreten Beispielen, Checklisten und Vorlagen zum Nachmachen."
+  },
+  "module4_principles": {
+    "kicker": "Auf den Punkt gebracht",
+    "headline": "Sechs klare Prinzipien aus der Praxis",
+    "subline": "Verständlich erklärt – ohne unnötiges Fachchinesisch.",
+    "cards": [
+      {"title": "Prinzip 1", "desc": "Kurze, alltagsnahe Erklärung in maximal zwei Zeilen."},
+      {"title": "Prinzip 2", "desc": "Kurze, alltagsnahe Erklärung in maximal zwei Zeilen."},
+      {"title": "Prinzip 3", "desc": "Kurze, alltagsnahe Erklärung in maximal zwei Zeilen."},
+      {"title": "Prinzip 4", "desc": "Kurze, alltagsnahe Erklärung in maximal zwei Zeilen."},
+      {"title": "Prinzip 5", "desc": "Kurze, alltagsnahe Erklärung in maximal zwei Zeilen."},
+      {"title": "Prinzip 6", "desc": "Kurze, alltagsnahe Erklärung in maximal zwei Zeilen."}
+    ],
+    "bonus_title": "Bonus zum Buch",
+    "bonus_desc": "Checklisten, Vorlagen und Zusammenfassungen für den direkten Einsatz im Alltag.",
+    "bonus_badge_big": "Praxis-Paket",
+    "bonus_badge_sm": "Direkt anwendbar"
+  },
+  "module5_audience_author": {
+    "kicker": "Zielgruppe & Autor",
+    "headline": "Für wen dieses Buch geschrieben ist",
+    "subline": "Klare Orientierung, ob das Buch zu deiner aktuellen Situation passt.",
+    "tiles": [
+      {"title": "Zielgruppe 1", "desc": "Konkreter Nutzen für Leser-Typ 1."},
+      {"title": "Zielgruppe 2", "desc": "Konkreter Nutzen für Leser-Typ 2."},
+      {"title": "Zielgruppe 3", "desc": "Konkreter Nutzen für Leser-Typ 3."},
+      {"title": "Zielgruppe 4", "desc": "Konkreter Nutzen für Leser-Typ 4."}
+    ],
+    "not_for": "Bewusste Abgrenzung: Was dieses Buch ausdrücklich nicht sein will.",
+    "author_name": "Vorname Nachname",
+    "author_bio": "Zwei bis drei glaubwürdige Sätze zu Erfahrung, Hintergrund und Praxisbezug des Autors.",
+    "author_badges": ["Qualifikation 1", "Praxisfokus 2", "Schwerpunkt 3"]
+  }
+}

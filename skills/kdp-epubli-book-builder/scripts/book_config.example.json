@@ -1,0 +1,45 @@
+{
+  "slug": "mein_buch",
+  "title": "Mein Buchtitel",
+  "subtitle": "Ein klarer Untertitel, der den Nutzen für die Zielgruppe auf den Punkt bringt",
+  "author": "Vorname Nachname",
+  "language": "de-DE",
+  "year": "2026",
+  "publisher_address": "Vorname Nachname, Musterstraße 1, 12345 Musterstadt",
+  "contact_email": "autor@beispiel.de",
+  "website": "https://beispiel.de",
+  "isbn_kdp_paperback": "",
+  "isbn_kdp_hardcover": "",
+  "isbn_epubli": "",
+  "chapters_dir": "kapitel",
+  "images_dir": "abbildungen",
+  "build_dir": "build",
+  "front_cover_jpg": "cover/front_cover.jpg",
+  "qr_png": "",
+  "colors": {
+    "primary": "#0F766E",
+    "dark": "#0F172A",
+    "slate": "#1E293B",
+    "accent": "#2DD4BF",
+    "cover_bg_left": "#111D2B",
+    "cover_bg_right": "#253746",
+    "callout_bg": "#F0FDFA",
+    "code_bg": "#F1F5F9"
+  },
+  "back_cover": {
+    "headline": "Starker Einstiegssatz, der das Kernproblem der Zielgruppe benennt.",
+    "paragraphs": [
+      "Kurze Beschreibung der Ausgangslage und warum bisherige Lösungen nicht reichen.",
+      "Was dieses Buch anders macht und welchen konkreten Nutzen die Leserinnen und Leser mitnehmen."
+    ],
+    "bullets": [
+      "Klarer Nutzenpunkt 1 mit konkretem Ergebnis",
+      "Klarer Nutzenpunkt 2 aus der Praxis",
+      "Klarer Nutzenpunkt 3 für den direkten Alltag"
+    ],
+    "closing": "Für wen das Buch geschrieben ist und welches Vorwissen genügt.",
+    "bonus_box": "Optionaler Hinweis auf Begleitmaterial, Checklisten oder Website.",
+    "author_bio": "Kurze, glaubwürdige Autoren-Biografie in zwei Sätzen."
+  },
+  "figures": {}
+}
