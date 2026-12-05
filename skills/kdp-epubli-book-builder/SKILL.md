@@ -74,8 +74,9 @@ Bevor das Buch bei KDP oder epubli landet, prüfe in dieser Reihenfolge:
 ### Schritt 3A: Amazon KDP Taschenbuch (`6 × 9 in`, weißes Papier)
 1. Gesamtmanuskript zusammenbauen: `python scripts/build_manuscript.py --config book_config.json`
 2. Druck-DOCX bauen: `python scripts/build_print_docx.py --config book_config.json --format kdp`
-3. Druck-PDF exportieren (Windows Word COM, aktualisiert TOC, 0 Bookmarks, PDF/A):
-   `powershell -ExecutionPolicy Bypass -File scripts/export_print_pdf.ps1 -DocxPath build/<slug>_KDP_PRINT.docx -PdfPath build/<slug>_KDP_PRINT.pdf`
+3. Druck-PDF exportieren (0 Bookmarks, PDF/A):
+   - **Windows (Word COM, aktualisiert TOC):** `powershell -ExecutionPolicy Bypass -File scripts/export_print_pdf.ps1 -DocxPath build/<slug>_KDP_PRINT.docx -PdfPath build/<slug>_KDP_PRINT.pdf`
+   - **macOS / Linux (LibreOffice + `pypdf`):** `bash scripts/export_print_pdf.sh build/<slug>_KDP_PRINT.docx build/<slug>_KDP_PRINT.pdf`
 4. Exakte Seitenzahl `EXACT_PAGES` ablesen → KDP rundet ungerade Seitenzahlen automatisch auf die nächste gerade Zahl auf!
 5. Taschenbuch-Umschlag exakt auf `pages_even` bauen:
    `python scripts/build_wraparound_cover.py --config book_config.json --mode kdp_paperback --pages <EXACT_PAGES>`

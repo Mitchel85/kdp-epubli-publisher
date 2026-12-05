@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "title": "Kaffee perfekt brühen",
+    "subtitle": "Der kompakte Praxis-Leitfaden für klaren Geschmack ohne Profi-Maschine",
+    "version": "1.0.0",
+    "last_updated": "2026-12-05",
+    "target_word_count": 320,
+    "salutation_mode": "Sie",
+    "salutation_note": "Sie (klar, direkt, praxisnah)",
+    "word_budget_tolerance_pct": 35
+  },
+  "nodes": [
+    {
+      "id": "CHAP_00",
+      "type": "chapter",
+      "part": "Einleitung",
+      "title": "Einleitung: Warum guter Kaffee kein Zufall ist",
+      "target_words": 100,
+      "status": "final",
+      "file": "kapitel/00_einleitung.md",
+      "summary": "Führt die Ausgangslage, die goldene Extraktionsregel und das durchgehende Handfilter-Beispiel ein."
+    },
+    {
+      "id": "CHAP_01",
+      "type": "chapter",
+      "part": "Teil 1 — Grundlagen",
+      "title": "Kapitel 1: Bohne, Mahlgrad und Wasser",
+      "target_words": 110,
+      "status": "final",
+      "file": "kapitel/01_grundlagen.md",
+      "summary": "Erklärt die drei Stellschrauben und führt die 60-Gramm-Regel als praktische Orientierung ein."
+    },
+    {
+      "id": "CHAP_02",
+      "type": "chapter",
+      "part": "Teil 2 — Umsetzung",
+      "title": "Kapitel 2: Schritt-für-Schritt-Brührezept & Fehlerdiagnose",
+      "target_words": 110,
+      "status": "final",
+      "file": "kapitel/02_praxis.md",
+      "summary": "Wendet Extraktionsregel und 60-Gramm-Regel im konkreten Handfilter-Rezept an."
+    },
+    {
+      "id": "META_EXTRAKTION",
+      "type": "metaphor",
+      "title": "Goldene Extraktionsregel (Sauer → Süß → Bitter)",
+      "rule": "Wird einmalig in der Einleitung erklärt und in späteren Kapiteln zur Fehlerdiagnose herangezogen."
+    },
+    {
+      "id": "CASE_HANDFILTER",
+      "type": "use_case",
+      "title": "Durchgehendes Beispiel: 500 ml Handfilter am Morgen",
+      "rule": "Konsistente Zielmenge 500 ml Wasser + 30 g mittel-fein gemahlener Kaffee in allen Praxisbeispielen."
+    },
+    {
+      "id": "ART_60G_REGEL",
+      "type": "artifact",
+      "title": "60-Gramm-Faustregel & Brüh-Checkliste",
+      "rule": "Wird in Kapitel 1 eingeführt (60 g pro Liter) und in Kapitel 2 auf das 500-ml-Rezept angewendet."
+    },
+    {
+      "id": "FORBID_ALTLASTEN",
+      "type": "discarded",
+      "title": "Verworfene Begriffe & Entwurfsreste",
+      "forbidden_terms": [
+        "Kapselmaschine",
+        "TODO",
+        "PLATZHALTER"
+      ],
+      "rule": "Keine Kapselsysteme und keine unfertigen Entwurfsmarker im finalen Manuskript."
+    }
+  ],
+  "edges": [
+    {
+      "from": "CHAP_00",
+      "to": "META_EXTRAKTION",
+      "type": "INTRODUCES",
+      "note": "Erstmalige Erklärung der Extraktionskurve"
+    },
+    {
+      "from": "CHAP_00",
+      "to": "CASE_HANDFILTER",
+      "type": "INTRODUCES",
+      "note": "Vorstellung des durchgehenden 500-ml-Handfilter-Beispiels"
+    },
+    {
+      "from": "CHAP_01",
+      "to": "META_EXTRAKTION",
+      "type": "USES",
+      "note": "Verknüpft Mahlgrad und Temperatur mit der Extraktionskurve"
+    },
+    {
+      "from": "CHAP_01",
+      "to": "ART_60G_REGEL",
+      "type": "INTRODUCES",
+      "note": "Führt die 60-g-pro-Liter-Faustregel ein"
+    },
+    {
+      "from": "CHAP_02",
+      "to": "CASE_HANDFILTER",
+      "type": "EXTENDS",
+      "note": "Konkretes 3-Minuten-Rezept für den 500-ml-Handfilter"
+    },
+    {
+      "from": "CHAP_02",
+      "to": "ART_60G_REGEL",
+      "type": "EXTENDS",
+      "note": "Rechnet die 60-g-Regel auf 30 g für 500 ml um"
+    },
+    {
+      "from": "CHAP_02",
+      "to": "META_EXTRAKTION",
+      "type": "USES",
+      "note": "Nutzt die Extraktionsregel für die schnelle Fehlerdiagnose"
+    },
+    {
+      "from": "CHAP_02",
+      "to": "CHAP_01",
+      "type": "DEPENDS_ON",
+      "note": "Setzt Mahlgrad- und Temperatur-Grundlagen aus Kapitel 1 voraus"
+    }
+  ]
+}

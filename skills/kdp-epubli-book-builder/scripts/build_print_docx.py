@@ -320,7 +320,7 @@ def main():
             else:
                 body.append(make_para(f"[Abbildung {b['num']}: {plain_text(b['desc'])}]", italic_all=True, shading="FEF3C7"))
         elif t == "li":
-            bullet = (b["number"] + " ") if b["ordered"] else "• "
+            bullet = f"{b['number']}. " if b["ordered"] else "• "
             left = 360 + b["level"] * 280
             body.append(make_para(bullet + b["text"], before="0", after="60", left=str(left), hanging="240"))
         elif t == "li_para":

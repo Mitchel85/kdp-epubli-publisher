@@ -1,0 +1,45 @@
+{
+  "slug": "kaffee_perfekt_bruehen",
+  "title": "Kaffee perfekt brühen",
+  "subtitle": "Der kompakte Praxis-Leitfaden für klaren Geschmack ohne Profi-Maschine",
+  "author": "Alex Beispiel",
+  "language": "de-DE",
+  "year": "2026",
+  "publisher_address": "Alex Beispiel, Musterstraße 1, 12345 Musterstadt",
+  "contact_email": "autor@beispiel.de",
+  "website": "https://beispiel.de",
+  "isbn_kdp_paperback": "",
+  "isbn_kdp_hardcover": "",
+  "isbn_epubli": "",
+  "chapters_dir": "kapitel",
+  "images_dir": "abbildungen",
+  "build_dir": "build",
+  "front_cover_jpg": "",
+  "qr_png": "",
+  "colors": {
+    "primary": "#0F766E",
+    "dark": "#0F172A",
+    "slate": "#1E293B",
+    "accent": "#2DD4BF",
+    "cover_bg_left": "#111D2B",
+    "cover_bg_right": "#253746",
+    "callout_bg": "#F0FDFA",
+    "code_bg": "#F1F5F9"
+  },
+  "back_cover": {
+    "headline": "Guter Kaffee braucht kein 2.000-Euro-Setup — sondern drei saubere Handgriffe.",
+    "paragraphs": [
+      "Bitterer oder wässriger Filterkaffee entsteht fast immer durch dieselben vermeidbaren Fehler bei Mahlgrad, Wassertemperatur und Verhältnis.",
+      "Dieser kompakte Demo-Leitfaden zeigt anhand einer klaren 3-Parameter-Methode, wie Sie in wenigen Minuten reproduzierbar balancierten Kaffee brühen."
+    ],
+    "bullets": [
+      "Die goldene Extraktionsregel verständlich erklärt",
+      "Exakte Grammangaben für Handfilter und French Press",
+      "Schnelle Fehlerdiagnose bei zu saurem oder zu bitterem Ergebnis"
+    ],
+    "closing": "Geschrieben als lauffähiges Minimalbeispiel für die KDP & epubli Self-Publishing Suite.",
+    "bonus_box": "Komplettes Beispielprojekt inkl. Abhängigkeitsgraph auf GitHub.",
+    "author_bio": "Alex Beispiel ist ein fiktiver Demo-Autor für das Open-Source-Plugin kdp-epubli-publisher."
+  },
+  "figures": {}
+}

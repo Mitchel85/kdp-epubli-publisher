@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal test dependencies
+        run: pip install pypdf
+
+      - name: Validate JSON & Python syntax
+        run: |
+          python - <<'PY'
+          import json, py_compile
+          from pathlib import Path
+
+          root = Path(".")
+          for jf in sorted(root.rglob("*.json")):
+              if ".git" in jf.parts:
+                  continue
+              json.loads(jf.read_text(encoding="utf-8"))
+              print(f"JSON OK: {jf}")
+
+          for pf in sorted(root.rglob("*.py")):
+              if ".git" in pf.parts:
+                  continue
+              py_compile.compile(str(pf), doraise=True)
+              print(f"PY OK:   {pf}")
+          PY
+
+      - name: Check Shell scripts syntax
+        run: |
+          bash -n scripts/install.sh
+          bash -n skills/kdp-epubli-book-builder/scripts/export_print_pdf.sh
+
+      - name: End-to-End Smoke Test on examples/mini-buch
+        working-directory: examples/mini-buch
+        run: |
+          python ../../skills/kdp-epubli-book-builder/scripts/graph_tool.py render --graph book_graph.json
+          python ../../skills/kdp-epubli-book-builder/scripts/graph_tool.py impact META_EXTRAKTION --graph book_graph.json
+          python ../../skills/kdp-epubli-book-builder/scripts/graph_tool.py validate --graph book_graph.json
+          python ../../skills/kdp-epubli-book-builder/scripts/build_manuscript.py --config book_config.json
+          python ../../skills/kdp-epubli-book-builder/scripts/build_print_docx.py --config book_config.json --format kdp
+          python ../../skills/kdp-epubli-book-builder/scripts/build_epub.py --config book_config.json
+          ls -la build/

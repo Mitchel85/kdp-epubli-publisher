@@ -4,6 +4,10 @@
 
 # KDP & epubli Self-Publishing Suite (`kdp-epubli-publisher`)
 
+[![CI](https://github.com/Mitchel85/kdp-epubli-publisher/actions/workflows/ci.yml/badge.svg)](https://github.com/Mitchel85/kdp-epubli-publisher/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Mitchel85/kdp-epubli-publisher?color=14b8a6)](https://github.com/Mitchel85/kdp-epubli-publisher/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](LICENSE)
+
 Ein **komplett themenneutrales Skill- & Plugin-Paket** für **Antigravity** und andere KI-Agenten (**Claude Code, Cursor, Codex, Windsurf, Hermes, Gemini CLI**) — für deutsch- und englischsprachige Bücher (Sachbuch, Fachbuch, Ratgeber, Roman). Es deckt den kompletten Lebenszyklus ab: vom **Buch-Abhängigkeitsgraphen** über druckfertige **Amazon-KDP-** und **epubli-Dateien** bis zu **A+ Content, Amazon Ads, Buchhandel (VLB) & LinkedIn-Launch**.
 
 ```mermaid
@@ -43,6 +47,7 @@ flowchart LR
 ```
 
 > **Funktioniert für jedes Genre:** Im Sach-/Fachbuch steuert der Graph Konzepte, Fallbeispiele, Kennzahlen und Werkzeuge — im Roman Figuren, Motive, Schauplätze und Handlungsstränge.
+> **Live-Beispiel direkt hier im Repo:** Schau dir das automatisch erzeugte Cockpit im [Mini-Beispielbuch (`examples/mini-buch/DEPENDENCY_GRAPH.md`)](examples/mini-buch/DEPENDENCY_GRAPH.md) an!
 
 ---
 
@@ -85,11 +90,11 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 
 ---
 
-### Weg 3 — Ohne Git (ZIP-Download)
-1. Oben rechts auf **Code → Download ZIP** klicken.
-2. Den entpackten Ordner umbenennen in `kdp-epubli-publisher` und im Plugin-Ordner ablegen:
-   - **Windows:** `C:\Users\<DEIN_NAME>\.gemini\config\plugins\kdp-epubli-publisher\`
-   - **macOS / Linux:** `~/.gemini/config/plugins/kdp-epubli-publisher/`
+### Weg 3 — Ohne Git (1-Klick-ZIP aus Releases)
+1. Lade unter **[Releases → `kdp-epubli-publisher.zip`](https://github.com/Mitchel85/kdp-epubli-publisher/releases/latest)** das fertige Archiv herunter *(enthält bereits den exakt richtig benannten Ordner `kdp-epubli-publisher/` — kein Umbenennen nötig!)*.
+2. Direkt in deinen Plugin-Ordner entpacken:
+   - **Windows:** `C:\Users\<DEIN_NAME>\.gemini\config\plugins\` → ergibt `...\plugins\kdp-epubli-publisher\`
+   - **macOS / Linux:** `~/.gemini/config/plugins/` → ergibt `~/.gemini/config/plugins/kdp-epubli-publisher/`
 3. Neues Antigravity-Gespräch öffnen — unter **Customizations → Plugins** erscheint sofort **KDP & epubli Self-Publishing Suite**.
 
 > **Tipp (Updates einspielen):** Mit Git reicht später ein einziger Befehl:
@@ -142,6 +147,7 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 | [`skills/kdp-epubli-book-builder/`](skills/kdp-epubli-book-builder/SKILL.md) | **KI-Agent + Nutzer** | Buchbau-Skill (`SKILL.md`), Format-/Impressums-Referenz, `graph_tool.py` & Build-Skripte |
 | [`skills/kdp-epubli-marketing/`](skills/kdp-epubli-marketing/SKILL.md) | **KI-Agent + Nutzer** | Marketing-Skill (`SKILL.md`), Ads-/Vertriebs-Playbook & A+-/Karussell-Templates |
 | [`scripts/install.ps1`](scripts/install.ps1) / [`install.sh`](scripts/install.sh) | **Nutzer + KI-Agent** | 1-Befehl-Installer & Updater mit integriertem Systemcheck |
+| [`examples/mini-buch/`](examples/mini-buch/README.md) | **Nutzer + CI** | Lauffähiges 3-Kapitel-Demobuch zum sofortigen Testen (`graph_tool.py`, DOCX & EPUB 3) |
 | [`assets/logo.svg`](assets/logo.svg) | **Antigravity UI** | Vektor-Icon für die Plugins-Übersicht |
 | [`README.md`](README.md) | **Mensch** | Diese Übersicht & Startanleitung |
 

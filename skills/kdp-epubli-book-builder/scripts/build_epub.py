@@ -44,9 +44,12 @@ def main():
     out_dir = os.path.join(root, cfg.get("build_dir", "build"))
     img_dir = os.path.join(root, cfg.get("images_dir", "abbildungen"))
     in_md = os.path.join(out_dir, f"{cfg['slug']}_GESAMTMANUSKRIPT.md")
-    cover_jpg = os.path.join(root, cfg["front_cover_jpg"])
+    cover_rel = (cfg.get("front_cover_jpg") or "").strip()
+    cover_jpg = os.path.join(root, cover_rel) if cover_rel else ""
+    has_cover = bool(cover_jpg and os.path.exists(cover_jpg))
     assert os.path.exists(in_md), f"Gesamtmanuskript fehlt: {in_md}"
-    assert os.path.exists(cover_jpg), f"Frontcover fehlt: {cover_jpg}"
+    if cover_rel and not has_cover:
+        raise FileNotFoundError(f"Konfiguriertes Frontcover fehlt: {cover_jpg}")
 
     md_text = open(in_md, "r", encoding="utf-8").read()
     chapters = split_chapters(md_text)
@@ -71,9 +74,9 @@ figcaption {{ font-size: 0.85em; font-style: italic; color: #475569; margin-top:
     used_imgs = {}
     xhtml_files, nav_entries = [], []
 
-    for ci, ch_md in enumerate(chapters, 1):
-        blocks = parse_blocks(ch_md.splitlines())
-        ch_title = f"Kapitel {ci}"
+    for ci, (split_title, ch_lines) in enumerate(chapters, 1):
+        blocks = parse_blocks(ch_lines)
+        ch_title = plain_text(split_title) if split_title else f"Kapitel {ci}"
         parts, in_ul = [], False
 
         def close_ul():
@@ -155,10 +158,13 @@ figcaption {{ font-size: 0.85em; font-style: italic; color: #475569; margin-top:
         '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
         '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
         '<item id="css" href="style.css" media-type="text/css"/>',
-        '<item id="cover-img" href="images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>',
-        '<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>',
     ]
-    spine = ['<itemref idref="cover"/>']
+    spine = []
+    if has_cover:
+        cover_mt = "image/png" if cover_jpg.lower().endswith(".png") else "image/jpeg"
+        manifest.append(f'<item id="cover-img" href="images/cover.jpg" media-type="{cover_mt}" properties="cover-image"/>')
+        manifest.append('<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>')
+        spine.append('<itemref idref="cover"/>')
     for i, (fn, _, _) in enumerate(xhtml_files, 1):
         manifest.append(f'<item id="ch{i}" href="{fn}" media-type="application/xhtml+xml"/>')
         spine.append(f'<itemref idref="ch{i}"/>')
@@ -166,6 +172,7 @@ figcaption {{ font-size: 0.85em; font-style: italic; color: #475569; margin-top:
         mt = "image/jpeg" if fn.lower().endswith((".jpg", ".jpeg")) else "image/png"
         manifest.append(f'<item id="img{i}" href="images/{fn}" media-type="{mt}"/>')
 
+    cover_meta = '<meta name="cover" content="cover-img"/>' if has_cover else ""
     opf = (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">'
@@ -174,7 +181,7 @@ figcaption {{ font-size: 0.85em; font-style: italic; color: #475569; margin-top:
         f'<dc:title>{htmllib.escape(cfg["title"])}</dc:title>'
         f'<dc:creator>{htmllib.escape(cfg["author"])}</dc:creator>'
         f'<dc:language>{lang}</dc:language>'
-        f'<meta property="dcterms:modified">{modified}</meta><meta name="cover" content="cover-img"/></metadata>'
+        f'<meta property="dcterms:modified">{modified}</meta>{cover_meta}</metadata>'
         f'<manifest>{"".join(manifest)}</manifest><spine toc="ncx">{"".join(spine)}</spine></package>'
     )
     container_xml = (
@@ -189,10 +196,11 @@ figcaption {{ font-size: 0.85em; font-style: italic; color: #475569; margin-top:
         z.writestr("META-INF/container.xml", container_xml, compress_type=zipfile.ZIP_DEFLATED)
         z.writestr("OEBPS/content.opf", opf, compress_type=zipfile.ZIP_DEFLATED)
         z.writestr("OEBPS/style.css", css, compress_type=zipfile.ZIP_DEFLATED)
-        z.writestr("OEBPS/cover.xhtml", cover_xhtml, compress_type=zipfile.ZIP_DEFLATED)
+        if has_cover:
+            z.writestr("OEBPS/cover.xhtml", cover_xhtml, compress_type=zipfile.ZIP_DEFLATED)
+            z.write(cover_jpg, "OEBPS/images/cover.jpg", compress_type=zipfile.ZIP_DEFLATED)
         z.writestr("OEBPS/nav.xhtml", nav_xhtml, compress_type=zipfile.ZIP_DEFLATED)
         z.writestr("OEBPS/toc.ncx", toc_ncx, compress_type=zipfile.ZIP_DEFLATED)
-        z.write(cover_jpg, "OEBPS/images/cover.jpg", compress_type=zipfile.ZIP_DEFLATED)
         for fn, _, xh in xhtml_files:
             z.writestr(f"OEBPS/{fn}", xh, compress_type=zipfile.ZIP_DEFLATED)
         for fn, fp in used_imgs.items():
