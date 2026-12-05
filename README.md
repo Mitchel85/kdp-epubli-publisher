@@ -4,10 +4,7 @@
 
 # KDP & epubli Self-Publishing Suite (`kdp-epubli-publisher`)
 
-Ein **komplett themenneutrales Antigravity-Plugin** für deutsch- und englischsprachige Bücher (Sachbuch, Fachbuch, Ratgeber, Roman) — von der ersten Kapitelstruktur über druckfertige **Amazon-KDP-** und **epubli-Dateien** bis zum kompletten **Marketing- & Vertriebs-Setup**.
-
-- **Für Menschen:** Klare 30-Sekunden-Installation, fertige Copy-Paste-Prompts und praxistaugliche Checklisten.
-- **Für Antigravity:** Saubere Plugin-Struktur (`plugin.json`, immer-aktive Routing-Regel in `rules/AGENTS.md`, `AGENTS.md` für automatische Installation, zwei modulare `SKILL.md`-Workflows und direkt konfigurierbare Build-Skripte).
+Ein **komplett themenneutrales Skill- & Plugin-Paket** für **Antigravity** und andere KI-Agenten (**Claude Code, Cursor, Codex, Windsurf, Hermes, Gemini CLI**) — für deutsch- und englischsprachige Bücher (Sachbuch, Fachbuch, Ratgeber, Roman). Es deckt den kompletten Lebenszyklus ab: vom **Buch-Abhängigkeitsgraphen** über druckfertige **Amazon-KDP-** und **epubli-Dateien** bis zu **A+ Content, Amazon Ads, Buchhandel (VLB) & LinkedIn-Launch**.
 
 ```mermaid
 flowchart LR
@@ -21,50 +18,90 @@ flowchart LR
 
 ---
 
-## Schnellstart: Installation in 30 Sekunden
+## Der Clou: Buch-Abhängigkeitsgraph (Roter Faden als Code)
 
-### Weg 1 — Am einfachsten: Einfach Antigravity installieren lassen
-Öffne ein neues Gespräch in **Antigravity** und füge genau diesen Satz ein:
+Das größte Problem beim Schreiben langer Bücher mit KI ist nicht der erste Entwurf — sondern die **Konsistenz über 150–300 Seiten**: Figuren oder Fallbeispiele widersprechen sich plötzlich, Konzepte werden doppelt erklärt, gestrichene Arbeitstitel tauchen in Kapitel 7 wieder auf oder die Anrede springt von „Sie“ auf „Du“.
 
+Dieses Paket löst genau das mit einer maschinenlesbaren **`book_graph.json`** + **`graph_tool.py`**:
+
+| Problem beim Schreiben ohne Graph | Lösung mit `book_graph.json` + `graph_tool.py` |
+|---|---|
+| *„Wo überall wirkt sich eine Änderung an Figur/Beispiel X aus?“* | **`impact <NODE_ID>`** berechnet sofort den mehrstufigen **Blast-Radius** über alle betroffenen Kapitel (aufwärts & abwärts). |
+| *„Wurde ein Konzept genutzt, bevor es erklärt wurde?“* | **`validate`** prüft automatisch die **Einführungsreihenfolge** (`INTRODUCES` immer vor `USES`/`EXTENDS`). |
+| *„Sind alte Namen, Arbeitstitel oder `TODO`s übrig geblieben?“* | **`validate`** scannt alle Kapitel gegen deine **Altlasten-Sperrliste** (`discarded.forbidden_terms`). |
+| *„Rutscht irgendwo ein versehentliches ‚Du‘ ins ‚Sie‘-Buch?“* | **`validate`** prüft die **Anrede-Konsistenz** (`Sie`, `Du` oder `none` für Romane — Codeblöcke automatisch ignoriert). |
+| *„Wie liegen wir beim Umfang und roten Faden?“* | **`render`** erzeugt automatisch `DEPENDENCY_GRAPH.md` mit farbkodiertem **Mermaid-Graphen** & **Ist-vs.-Ziel-Wortbudget-Matrix**. |
+
+```mermaid
+flowchart LR
+    C0["CHAP_00: Einleitung"] -->|INTRODUCES| M["Leitkonzept / Metapher"]
+    C0 -->|INTRODUCES| F["Fallbeispiel / Hauptfigur"]
+    C1["CHAP_01: Grundlagen"] -->|USES| M
+    C1 -->|INTRODUCES| A["Checkliste / Artefakt"]
+    C2["CHAP_02: Praxis"] -->|EXTENDS| F
+    C2 -->|EXTENDS| A
+```
+
+> **Funktioniert für jedes Genre:** Im Sach-/Fachbuch steuert der Graph Konzepte, Fallbeispiele, Kennzahlen und Werkzeuge — im Roman Figuren, Motive, Schauplätze und Handlungsstränge.
+
+---
+
+## Schnellstart: Installation für Antigravity & beliebige KI-Agenten
+
+### Weg 1 — Am einfachsten: Einfach deinen KI-Agenten machen lassen
+
+**Für Antigravity** (kopiere diesen einen Satz in ein neues Gespräch):
 > **„Installiere mir das Antigravity-Plugin aus https://github.com/Mitchel85/kdp-epubli-publisher nach `~/.gemini/config/plugins/kdp-epubli-publisher` gemäß der dortigen `AGENTS.md` und prüfe, ob alle Voraussetzungen erfüllt sind.“**
 
-Antigravity liest automatisch die [`AGENTS.md`](AGENTS.md), klont das Plugin an die richtige Stelle, prüft Python/`pypdf` und meldet dir sofort, wenn alles startklar ist.
+**Generisch für jeden anderen KI-Agenten** (Claude Code, Cursor, Codex, Windsurf, Hermes, Gemini CLI):
+> **„Lies `https://github.com/Mitchel85/kdp-epubli-publisher/blob/main/AGENTS.md`, installiere die beiden Skills aus `skills/` in das passende Skill-Verzeichnis deiner Umgebung, prüfe die Systemvoraussetzungen und halte dich bei meinem Buchprojekt strikt an das Arbeitsprotokoll in `AGENTS.md`.“**
+
+Die [`AGENTS.md`](AGENTS.md) im Root enthält eine komplette, generische Installations- und Arbeitsanweisung für alle gängigen Agenten.
 
 ---
 
 ### Weg 2 — Per 1 Befehl im Terminal (mit Git)
 
-**Windows (PowerShell):**
+**Windows (PowerShell — Antigravity):**
 ```powershell
 git clone https://github.com/Mitchel85/kdp-epubli-publisher.git "$env:USERPROFILE\.gemini\config\plugins\kdp-epubli-publisher"
 ```
 
-**macOS / Linux:**
+**macOS / Linux (Antigravity):**
 ```bash
 git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config/plugins/kdp-epubli-publisher
 ```
 
-*(Alternativ nach dem Klonen bzw. für automatischen Systemcheck: `scripts/install.ps1` auf Windows oder `bash scripts/install.sh` auf macOS/Linux ausführen.)*
+*(Optional mit automatischem Systemcheck: `scripts/install.ps1` auf Windows oder `bash scripts/install.sh` auf macOS/Linux ausführen.)*
+
+**Zielpfade für andere Agenten (offener `SKILL.md`-Standard):**
+
+| Agent / Einsatz | Zielpfad | Was dorthin gehört |
+|---|---|---|
+| **Antigravity (Plugin)** | `~/.gemini/config/plugins/kdp-epubli-publisher/` | Komplettes Repo |
+| **Claude Code** | `~/.claude/skills/` *(oder `<projekt>/.claude/skills/`)* | Beide Ordner aus `skills/` |
+| **Hermes Agent** | `~/.hermes/skills/` | Beide Ordner aus `skills/` |
+| **Cursor / Codex / Windsurf / Projekt-lokal** | `<buchprojekt>/.agents/skills/` | Beide Ordner aus `skills/` |
 
 ---
 
 ### Weg 3 — Ohne Git (ZIP-Download)
 1. Oben rechts auf **Code → Download ZIP** klicken.
-2. Den entpackten Ordner umbenennen in `kdp-epubli-publisher` und hier ablegen:
+2. Den entpackten Ordner umbenennen in `kdp-epubli-publisher` und im Plugin-Ordner ablegen:
    - **Windows:** `C:\Users\<DEIN_NAME>\.gemini\config\plugins\kdp-epubli-publisher\`
    - **macOS / Linux:** `~/.gemini/config/plugins/kdp-epubli-publisher/`
 3. Neues Antigravity-Gespräch öffnen — unter **Customizations → Plugins** erscheint sofort **KDP & epubli Self-Publishing Suite**.
 
-> **Tipp (Updates einspielen):** Wenn du Weg 1 oder 2 genutzt hast, reicht für spätere Verbesserungen ein einfaches:
+> **Tipp (Updates einspielen):** Mit Git reicht später ein einziger Befehl:
 > `git -C ~/.gemini/config/plugins/kdp-epubli-publisher pull --ff-only`
 
 ---
 
 ## Fertige Prompts zum Loslegen
 
-Öffne in Antigravity deinen **leeren Buchprojekt-Ordner** (nicht den Plugin-Ordner!) und starte direkt mit einem dieser Prompts:
+Öffne deinen **leeren Buchprojekt-Ordner** (nicht den Plugin-Ordner!) und starte direkt mit einem dieser Prompts:
 
-| Ziel | Copy-Paste-Prompt für Antigravity |
+| Ziel | Copy-Paste-Prompt für deinen KI-Agenten |
 |---|---|
 | **Neues Buch starten** | *„Nutze `kdp-epubli-book-builder` und lege mir in diesem Ordner ein neues Buchprojekt zum Thema **[DEIN THEMA]** mit `book_config.json`, `book_graph.json` und Beispielkapiteln an.“* |
 | **Roter Faden & Blast-Radius prüfen** | *„Aktualisiere meinen Buch-Abhängigkeitsgraphen (`graph_tool.py render`), prüfe alle Kapitel gegen Sperrliste, Anrede & Reihenfolge (`validate`) und zeige mir den Blast-Radius für **[KONZEPT/FIGUR/KAPITEL]** (`impact`).“* |
@@ -75,36 +112,36 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 
 ---
 
-## Was genau steckt im Plugin?
+## Was genau steckt in den beiden Skills?
 
 ### 1. Skill `kdp-epubli-book-builder` — Buchbau, Abhängigkeitsgraph & Produktion
-- **Buch-Abhängigkeitsgraph (`book_graph.json` + `graph_tool.py`):** Der rote Faden als Code — modelliert alle Kapitel, Leitkonzepte/Metaphern, Fallbeispiele/Romanfiguren, verbindliche Entscheidungen und eine **Altlasten-Sperrliste**. Berechnet vor jeder Änderung den **Blast-Radius** (`impact`), rendert automatisch ein visuelles **Mermaid- & Wortbudget-Cockpit** (`DEPENDENCY_GRAPH.md`) und prüft automatisiert **Sperrliste, Anrede-Konsistenz (`Sie`/`Du`/`none`) und Einführungsreihenfolge** (`INTRODUCES` vor `USES`/`EXTENDS`).
-- **Single Source of Truth:** Alles entsteht aus `kapitel/*.md` + einer zentralen `book_config.json` — keine doppelte Pflege in Word.
-- **Alle Zielformate aus einer Pipeline:**
+- **Buch-Abhängigkeitsgraph (`book_graph.json` + `graph_tool.py`):** Roter Faden, Blast-Radius-Analyse (`impact`), Mermaid- & Wortbudget-Cockpit (`render`) sowie automatische Konsistenzprüfung (`validate`).
+- **Single Source of Truth:** Alles entsteht aus `kapitel/*.md` + `book_config.json` — keine doppelte Pflege in Word.
+- **Alle 4 Zielformate aus einer Pipeline:**
   - **Amazon KDP Taschenbuch** (6 × 9 in, PDF/A ohne Lesezeichen)
   - **Amazon KDP Gebundene Ausgabe** (Hardcover Case Laminate, automatische Wrap-Maße)
   - **Amazon Kindle eBook** (valides EPUB 3 mit sauberer Typografie & Navigation)
   - **epubli Softcover** (DIN A5 für VLB / Thalia / Hugendubel / lokalen Buchhandel)
-- **Gelöste Praxis-Stolpersteine:** 0 PDF-Lesezeichen (`CreateBookmarks = 0`), kein ungewollter Silbentrennungs-Bruch in Inline-Code/Dateinamen, sauber getrennte Kastentitel, exakte Buchrücken-Formeln, korrekte Barcode-Seite (KDP rechts vs. epubli links) sowie deutsche GPSR- & neopubli-Impressumspflichten.
+- **Gelöste Praxis-Stolpersteine:** 0 PDF-Lesezeichen (`CreateBookmarks = 0`), kein Silbentrennungs-Bruch in Inline-Code/Dateinamen, sauber getrennte Kastentitel, exakte Buchrücken-Formeln, korrekte Barcode-Seite (KDP rechts vs. epubli links) sowie deutsche GPSR- & neopubli-Impressumspflichten.
 
 ### 2. Skill `kdp-epubli-marketing` — Marketing, Ads & Wide-Vertrieb
 - **Amazon A+ Content:** 5-Modul-Bauplan (`970×300` & `970×600 px`) mit generischem HTML→PNG-Template und Realitäts-Check gegen den echten Buchinhalt.
 - **Amazon Ads mit System:** Break-even-ACOS-Formel nach Format, Fokus aufs Taschenbuch, 3-Stufen-Gebotsarchitektur (Scharfschützen-Exact / Nischen-Phrase / Breit), Auto-Kampagnen-Drosselung, Negativ-Keyword-Starterliste, echter TACOS-Check und 10-Tage-Evaluations-Runbook.
-- **Wide-Vertrieb:** Saubere Parallel-Strategie aus Amazon KDP + epubli (VLB) + Tolino Media, deutsche Buchpreisbindung und KDP-Select-Ausstieg (90-Tage-Frist).
+- **Wide-Vertrieb:** Parallele Strategie aus Amazon KDP + epubli (VLB) + Tolino Media, deutsche Buchpreisbindung und KDP-Select-Ausstieg (90-Tage-Frist).
 - **Organischer Launch:** 4:5-LinkedIn-PDF-Karussell-Generator (5 Folien) + Rezensions-Playbook.
 
 ---
 
-## Aufbau des Repositories (Mensch vs. Antigravity)
+## Aufbau des Repositories (Mensch vs. KI-Agent)
 
 | Datei / Ordner | Zielgruppe | Zweck |
 |---|---|---|
+| [`AGENTS.md`](AGENTS.md) | **Alle KI-Agenten** | Generische Installations-, Routing- & Arbeitsanweisung (Antigravity, Claude Code, Cursor, Codex, Hermes usw.) |
 | [`plugin.json`](plugin.json) | **Antigravity** | Plugin-Manifest, Name, Beschreibung, Icon & Starter-Prompts |
-| [`AGENTS.md`](AGENTS.md) | **Antigravity** | Maschinenlesbare Installations- & Onboarding-Anleitung beim Verlinken des Repos |
 | [`rules/AGENTS.md`](rules/AGENTS.md) | **Antigravity** | Immer-aktive, kompakte Routing- & Sicherheitsregeln bei aktiviertem Plugin |
-| [`skills/kdp-epubli-book-builder/`](skills/kdp-epubli-book-builder/SKILL.md) | **Antigravity + Nutzer** | Buchbau-Skill (`SKILL.md`), Format-/Impressums-Referenz & generische Build-Skripte |
-| [`skills/kdp-epubli-marketing/`](skills/kdp-epubli-marketing/SKILL.md) | **Antigravity + Nutzer** | Marketing-Skill (`SKILL.md`), Ads-/Vertriebs-Playbook & A+-/Karussell-Templates |
-| [`scripts/install.ps1`](scripts/install.ps1) / [`install.sh`](scripts/install.sh) | **Nutzer + Antigravity** | 1-Befehl-Installer & Updater mit integriertem Systemcheck |
+| [`skills/kdp-epubli-book-builder/`](skills/kdp-epubli-book-builder/SKILL.md) | **KI-Agent + Nutzer** | Buchbau-Skill (`SKILL.md`), Format-/Impressums-Referenz, `graph_tool.py` & Build-Skripte |
+| [`skills/kdp-epubli-marketing/`](skills/kdp-epubli-marketing/SKILL.md) | **KI-Agent + Nutzer** | Marketing-Skill (`SKILL.md`), Ads-/Vertriebs-Playbook & A+-/Karussell-Templates |
+| [`scripts/install.ps1`](scripts/install.ps1) / [`install.sh`](scripts/install.sh) | **Nutzer + KI-Agent** | 1-Befehl-Installer & Updater mit integriertem Systemcheck |
 | [`assets/logo.svg`](assets/logo.svg) | **Antigravity UI** | Vektor-Icon für die Plugins-Übersicht |
 | [`README.md`](README.md) | **Mensch** | Diese Übersicht & Startanleitung |
 
@@ -115,16 +152,10 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 - **Google Chrome** (oder Chromium / Microsoft Edge) im Headless-Modus für Cover-, A+- und Karussell-Rendering
 - **Microsoft Word** (Windows, für den COM-PDF-Export inkl. automatischer TOC-Aktualisierung) — oder **LibreOffice Writer** auf macOS/Linux
 
-*(Die Beratung, Konzeption, Lektorat, Buchbeschreibungen, Ads-Planung und HTML-Vorlagen funktionieren auch komplett ohne Word.)*
+*(Konzeption, Abhängigkeitsgraph, Lektorat, Buchbeschreibungen, Ads-Planung und HTML-Vorlagen funktionieren komplett plattformunabhängig — auch ohne Word.)*
 
 ---
 
-## Kompatibilität & Datenschutz
-- **Andere Agenten:** Die beiden Ordner unter `skills/` folgen dem offenen `SKILL.md`-Standard und lassen sich 1:1 auch in **Claude Code** (`.claude/skills/`), **Cursor**, **Codex** oder **Hermes** (`~/.hermes/skills/`) nutzen.
-- **Projekt-lokale Nutzung:** Wer das Plugin nur für ein einzelnes Buch aktivieren möchte, kopiert einfach die beiden Unterordner aus `skills/` nach `<dein-buchprojekt>/.agents/skills/`.
-- **100 % themenneutral & sauber:** Dieses Repository enthält keinerlei persönliche Daten, fremde Buchinhalte, echte ISBNs/ASINs oder feste Benutzerpfade. Alle Buchdaten liegen ausschließlich lokal in der eigenen `book_config.json` des Nutzers.
-
----
-
-## Lizenz
-[MIT License](LICENSE)
+## Datenschutz & Lizenz
+- **100 % themenneutral & sauber:** Dieses Repository enthält keinerlei persönliche Daten, fremde Buchinhalte, echte ISBNs/ASINs oder feste Benutzerpfade. Alle Buchdaten liegen ausschließlich lokal im eigenen Projektordner des Nutzers.
+- **Lizenz:** [MIT License](LICENSE)

@@ -1,35 +1,58 @@
-# Agent Guide (`kdp-epubli-publisher`)
+# Universal Agent Guide (`kdp-epubli-publisher`)
 
-Diese Datei richtet sich direkt an **Antigravity** (und andere Coding-Agents wie Claude Code, Cursor, Codex oder Hermes), wenn ein Nutzer dieses Repository verlinkt, öffnet oder installieren lässt.
+Diese Anweisung richtet sich **generisch an jeden KI-Coding- oder Schreib-Agenten** (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, **Windsurf**, **Hermes**, **Gemini CLI** usw.), wenn ein Nutzer dieses Repository verlinkt, öffnet oder installieren lässt.
 
-## 1. Zweck dieses Repositories
-Dieses Repository ist ein **fertiges, themenneutrales Antigravity-Plugin** (`plugin.json` im Root) mit:
-- `skills/kdp-epubli-book-builder/` — End-to-End Buchbau & Produktion (Markdown → KDP 6×9 Taschenbuch, KDP Hardcover, Kindle EPUB 3, epubli DIN A5 Softcover inkl. Cover & Preflight)
-- `skills/kdp-epubli-marketing/` — Amazon A+ Content (5 Module), Amazon Ads (3-Stufen-Setup, Break-even-ACOS, TACOS, 10-Tage-Evaluation), Wide-Vertrieb (epubli/VLB/Tolino) & LinkedIn-PDF-Karussell
-- `rules/AGENTS.md` — automatische Routing- und Sicherheitsregeln bei aktiviertem Plugin
-- `assets/logo.svg` — Plugin-Icon für die Antigravity-UI
+---
 
-## 2. Automatisierte Installation für Antigravity
-Wenn der Nutzer dich bittet, dieses Repository als Antigravity-Plugin zu installieren oder zu aktualisieren:
+## 1. Was dieses Repository enthält
+Ein **themenneutrales Self-Publishing-Paket** nach dem offenen `SKILL.md`-Standard (+ natives Antigravity-Plugin via `plugin.json`):
+- `skills/kdp-epubli-book-builder/` — Buchkonzept, **Buch-Abhängigkeitsgraph** (`book_graph.example.json` + `graph_tool.py`), Markdown-Manuskript, Lektorat/Preflight, **Amazon KDP** (Taschenbuch 6×9, Hardcover, Kindle EPUB 3) und **epubli** (DIN A5 Softcover für VLB / Buchhandel).
+- `skills/kdp-epubli-marketing/` — **Amazon A+ Content** (5 Module), **Amazon Ads** (Break-even-ACOS, 3-Stufen-Gebote, TACOS, 10-Tage-Evaluation), **Wide-Vertrieb** (epubli / VLB / Tolino / Buchpreisbindung) & **LinkedIn-4:5-PDF-Karussell**.
+- `rules/AGENTS.md` — kompakte, immer-aktive Routing- und Sicherheitsregeln für Antigravity-Plugins.
+- `scripts/install.ps1` / `scripts/install.sh` — 1-Befehl-Installer & Updater inkl. Systemcheck.
 
-1. **Zielverzeichnis bestimmen:**
-   - Windows: `%USERPROFILE%\.gemini\config\plugins\kdp-epubli-publisher`
-   - macOS / Linux: `~/.gemini/config/plugins/kdp-epubli-publisher`
-2. **Klonen oder aktualisieren:**
-   - Falls das Zielverzeichnis noch nicht existiert:
-     `git clone https://github.com/Mitchel85/kdp-epubli-publisher.git "<ZIELVERZEICHNIS>"`
-   - Falls es bereits ein Git-Repo ist:
-     `git -C "<ZIELVERZEICHNIS>" pull --ff-only`
-   - Alternativ `scripts/install.ps1` (Windows) bzw. `scripts/install.sh` (macOS/Linux) ausführen.
-3. **Integrität prüfen:**
-   - Sicherstellen, dass `plugin.json`, `rules/AGENTS.md`, `skills/kdp-epubli-book-builder/SKILL.md` und `skills/kdp-epubli-marketing/SKILL.md` im Zielverzeichnis vorhanden sind.
-4. **Systemvoraussetzungen für lokale Builds prüfen (nur melden, nicht ungefragt installieren):**
-   - `python --version` (3.10+) und `python -c "import pypdf"` (für PDF-Seitenzahl/Preflight)
-   - Browser für Headless-PDF/PNG-Rendering (Google Chrome, Chromium oder Microsoft Edge)
+---
+
+## 2. Automatisierte Installation (je nach Agent)
+Wenn der Nutzer dich bittet, dieses Repository zu installieren oder einzubinden, wähle den passenden Zielpfad deiner Umgebung:
+
+| KI-Agent / Umgebung | Zielpfad | Was kopieren / klonen? |
+|---|---|---|
+| **Antigravity (empfohlen: komplettes Plugin)** | `~/.gemini/config/plugins/kdp-epubli-publisher` *(Windows: `%USERPROFILE%\.gemini\config\plugins\kdp-epubli-publisher`)* | Gesamtes Repository klonen (oder `scripts/install.ps1` / `scripts/install.sh` ausführen) |
+| **Claude Code** | `~/.claude/skills/` *(oder `<projekt>/.claude/skills/`)* | Die beiden Ordner `kdp-epubli-book-builder/` und `kdp-epubli-marketing/` aus `skills/` |
+| **Hermes Agent** | `~/.hermes/skills/` | Die beiden Ordner aus `skills/` |
+| **Cursor / Codex / Windsurf / Projekt-lokal** | `<buchprojekt>/.agents/skills/` *(bzw. agent-spezifischer Skills-Ordner)* | Die beiden Ordner aus `skills/` + optional diese `AGENTS.md` referenzieren |
+| **Ohne Installation (direkt aus dem Repo)** | Beliebiger lokaler Clone | Direkt `skills/<skill>/SKILL.md`, `references/*` und `scripts/*` lesen & ausführen |
+
+### Installations- & Prüf-Checkliste für Agenten
+1. **Installieren oder aktualisieren:**
+   - Neu: `git clone https://github.com/Mitchel85/kdp-epubli-publisher.git "<ZIEL>"`
+   - Update: `git -C "<ZIEL>" pull --ff-only`
+2. **Integrität prüfen:** Existieren `plugin.json`, `skills/kdp-epubli-book-builder/SKILL.md`, `skills/kdp-epubli-book-builder/scripts/graph_tool.py` und `skills/kdp-epubli-marketing/SKILL.md`?
+3. **Systemvoraussetzungen für lokale Builds prüfen (nur melden, nicht ungefragt installieren):**
+   - `python --version` (3.10+) und `python -c "import pypdf"` (für PDF-Preflight & Cover-Prüfung)
+   - Headless-Browser (Google Chrome, Chromium oder Microsoft Edge) für Cover-, A+- und Karussell-Rendering
    - Microsoft Word (Windows COM-Export) oder LibreOffice Writer (macOS/Linux)
-5. **Abschlussmeldung an den Nutzer:**
-   - Bestätige die erfolgreiche Installation, nenne den Installationspfad und biete direkt an, entweder ein neues Buchprojekt anzulegen (`kdp-epubli-book-builder`) oder ein bestehendes Buch zu vermarkten (`kdp-epubli-marketing`).
+4. **Bestätigung an den Nutzer:** Installationspfad melden und direkt fragen, ob ein neues Buchprojekt gestartet (`kdp-epubli-book-builder`) oder ein bestehendes Buch vermarktet (`kdp-epubli-marketing`) werden soll.
 
-## 3. Arbeitsweise im Buchprojekt des Nutzers
-- **Niemals Dateien innerhalb des Plugin-Ordners mit Buchinhalten des Nutzers überschreiben.** Alle Buchdateien (`book_config.json`, `kapitel/`, `abbildungen/`, `cover/`, `build/`) gehören in den eigenen Projektordner des Nutzers.
-- Vor der Ausführung einzelner Schritte immer die zugehörige `SKILL.md` und die jeweilige Datei unter `references/` lesen.
+---
+
+## 3. Verbindliches Arbeitsprotokoll (generisch für jeden KI-Agenten)
+
+Wenn du den Nutzer bei einem konkreten Buchprojekt begleitest, halte dich strikt an diese 6 Regeln:
+
+1. **Saubere Trennung:** Niemals Dateien innerhalb dieses Plugin-/Skill-Repositories mit Inhalten des Nutzers überschreiben. Alle Projektdateien (`book_config.json`, `book_graph.json`, `DEPENDENCY_GRAPH.md`, `kapitel/`, `abbildungen/`, `cover/`, `build/`) gehören ausschließlich in den **Projektordner des Nutzers**.
+2. **Skill-Routing:**
+   - Buchbau, Struktur, Schreiben, Lektorat, Druck-PDF, Cover, EPUB, KDP-/epubli-Upload → **zuerst `skills/kdp-epubli-book-builder/SKILL.md` + `references/formats_and_impressum.md` lesen**.
+   - Produktseite, A+ Content, Amazon Ads, KDP Select vs. Wide/VLB, LinkedIn-Launch → **zuerst `skills/kdp-epubli-marketing/SKILL.md` + `references/ads_and_distribution_playbook.md` lesen**.
+3. **Dependency-Graph-First (Roter Faden als Code):**
+   - Lege in jedem neuen Buchprojekt neben `book_config.json` sofort eine **`book_graph.json`** (Vorlage: `skills/kdp-epubli-book-builder/scripts/book_graph.example.json`) an.
+   - **Vor jeder größeren Änderung** an Konzepten, Beispielen, Figuren, Zahlen oder Kapiteln: `python graph_tool.py impact <NODE_ID> --graph book_graph.json` ausführen und alle betroffenen Kapitel im Blast-Radius mitziehen.
+   - **Nach jedem neuen/geänderten Kapitel:** `python graph_tool.py render --graph book_graph.json` ausführen (aktualisiert `DEPENDENCY_GRAPH.md` + Wortbudget).
+   - **Vor jedem Druck-/EPUB-Build:** `python graph_tool.py validate --graph book_graph.json` muss `0` Regelverstöße liefern (Sperrliste, Anrede-Konsistenz, Einführungsreihenfolge).
+4. **Keine Daten erfinden:** Niemals Autorennamen, Adressen, E-Mails, ISBNs, ASINs, Preise oder Impressumsangaben raten — immer aus `book_config.json` lesen oder gezielt beim Nutzer erfragen.
+5. **Mitgelieferte Skripte nutzen:** Vor dem Neuschreiben eigener Konverter immer die fertigen, konfigurierbaren Vorlagen in `skills/*/scripts/` verwenden.
+6. **Harte technische Guardrails:**
+   - Druck-PDFs immer **ohne Lesezeichen** (`CreateBookmarks = 0`) exportieren und Seitenzahl vor der Buchrücken-Berechnung direkt aus der finalen PDF auslesen.
+   - Barcode-Seite nie verwechseln: **Amazon KDP = rechts unten**, **epubli = links unten** (+ GPSR- & neopubli-Impressumspflichten bei epubli).
+   - Vor dem Start von Amazon Ads immer zuerst den **Break-even-ACOS** berechnen und die Produktseite (Beschreibung, Kategorien, A+ Content) fertigstellen.
