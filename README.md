@@ -162,9 +162,11 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 
 ---
 
-## Datenschutz & Lizenz
+## Datenschutz, Marken & Lizenz
 - **100 % themenneutral & sauber:** Alle Skills, Vorlagen und Skripte sind frei von fremden Buchinhalten, echten ISBNs/ASINs oder festen Benutzerpfaden. Alle Buchdaten liegen ausschließlich lokal im eigenen Projektordner des Nutzers.
 - **Lizenz:** [MIT License](LICENSE)
+
+> **Marken- & Unabhängigkeitshinweis:** Dieses Projekt ist ein unabhängiges Open-Source-Werkzeug und steht in keiner Verbindung zu Amazon.com, Inc. (Kindle Direct Publishing / KDP) oder der neopubli GmbH (epubli); es wird von dort weder gesponsert noch unterstützt. *Amazon®*, *Kindle®*, *KDP®* und *epubli®* sind eingetragene Marken der jeweiligen Rechteinhaber und dienen ausschließlich der Beschreibung der unterstützten Zielformate und Publishing-Workflows.
 
 ---
 
