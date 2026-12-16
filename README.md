@@ -112,7 +112,8 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
 | **Roter Faden & Blast-Radius prüfen** | *„Aktualisiere meinen Buch-Abhängigkeitsgraphen (`graph_tool.py render`), prüfe alle Kapitel gegen Sperrliste, Anrede & Reihenfolge (`validate`) und zeige mir den Blast-Radius für **[KONZEPT/FIGUR/KAPITEL]** (`impact`).“* |
 | **Druckdateien & eBook bauen** | *„Führe mit `kdp-epubli-book-builder` das Lektorat/Preflight durch und baue mein KDP-Taschenbuch (6×9), Hardcover, Kindle-EPUB 3 und das Wrap-Around-Cover.“* |
 | **In den deutschen Buchhandel (Thalia & Co.)** | *„Erstelle mit `kdp-epubli-book-builder` zusätzlich die epubli-DIN-A5-Ausgabe inkl. korrektem GPSR-/neopubli-Impressum und epubli-Cover (Barcode links).“* |
-| **Amazon A+ Content & Ads aufsetzen** | *„Nutze `kdp-epubli-marketing`: Berechne meinen Break-even-ACOS, baue alle 5 Amazon-A+-Module (`970×300` & `970×600`) und entwirf mein 3-Stufen-Amazon-Ads-Setup inkl. Negativ-Keywords.“* |
+| **Objektive Keyword- & Backend-Analyse** | *„Starte `keyword_research.py` für meine Kernthemen (DE/US), finde echte Amazon-Bücher-Suchbegriffe + Autocomplete-Störwörter und baue meine 7 KDP-Backend-Keywords synchron dazu.“* |
+| **Amazon A+ Content & Profi-Ads aufsetzen** | *„Nutze `kdp-epubli-marketing`: Rechne meinen Break-even-ACOS & Max-CPC (`rpc_optimizer_cli.py`), baue 5 Amazon-A+-Module inkl. 100-Zeichen-Alt-Texten und entwirf mein Profi-Ads-Portfolio (SKC + Placement-Multiplier, 0,10-€-Staubsauger, Category Sniper, Defensiver Burggraben, Also-Bought-ASINs).“* |
 | **LinkedIn-Launch vorbereiten** | *„Erstelle mit `kdp-epubli-marketing` ein 5-seitiges 4:5-LinkedIn-PDF-Karussell zu meinem Buch inkl. Begleitpost und 1.-Kommentar-Strategie.“* |
 
 ---
@@ -127,13 +128,16 @@ git clone https://github.com/Mitchel85/kdp-epubli-publisher.git ~/.gemini/config
   - **Amazon KDP Gebundene Ausgabe** (Hardcover Case Laminate, automatische Wrap-Maße)
   - **Amazon Kindle eBook** (valides EPUB 3 mit sauberer Typografie & Navigation)
   - **epubli Softcover** (DIN A5 für VLB / Thalia / Hugendubel / lokalen Buchhandel)
-- **Gelöste Praxis-Stolpersteine:** 0 PDF-Lesezeichen (`CreateBookmarks = 0`), kein Silbentrennungs-Bruch in Inline-Code/Dateinamen, sauber getrennte Kastentitel, exakte Buchrücken-Formeln, korrekte Barcode-Seite (KDP rechts vs. epubli links) sowie deutsche GPSR- & neopubli-Impressumspflichten.
+- **Gelöste Praxis-Stolpersteine:** 0 PDF-Lesezeichen (`CreateBookmarks = 0`), **10-%-Leseproben-Engineering** (Impressum & Vita ans Buchende), Renderer-Pinning + direktes `--pdf`-Auslesen für Cover, kein Silbentrennungs-Bruch in Inline-Code/Dateinamen, korrekte Barcode-Seite (KDP rechts vs. epubli links) sowie deutsche GPSR- & neopubli-Impressumspflichten.
 
-### 2. Skill `kdp-epubli-marketing` — Marketing, Ads & Wide-Vertrieb
-- **Amazon A+ Content:** 5-Modul-Bauplan (`970×300` & `970×600 px`) mit generischem HTML→PNG-Template und Realitäts-Check gegen den echten Buchinhalt.
-- **Amazon Ads mit System:** Break-even-ACOS-Formel nach Format, Fokus aufs Taschenbuch, 3-Stufen-Gebotsarchitektur (Scharfschützen-Exact / Nischen-Phrase / Breit), Auto-Kampagnen-Drosselung, Negativ-Keyword-Starterliste, echter TACOS-Check und 10-Tage-Evaluations-Runbook.
-- **Wide-Vertrieb:** Parallele Strategie aus Amazon KDP + epubli (VLB) + Tolino Media, deutsche Buchpreisbindung und KDP-Select-Ausstieg (90-Tage-Frist).
-- **Organischer Launch:** 4:5-LinkedIn-PDF-Karussell-Generator (5 Folien) + Rezensions-Playbook.
+### 2. Skill `kdp-epubli-marketing` — Objektive Keywords, Profi-Ads & Wide-Vertrieb
+- **Objektive Keyword- & Backend-Hygiene (`keyword_research.py`):** Fragt kostenlos echte Amazon-Bücher-Suchvorschläge (`stripbooks`, DE & US) + Google Suggest ab, erkennt Autocomplete-Fallen für Negative Keywords und synchronisiert Ads-Keywords mit den **7 KDP-Backend-Keywords**.
+- **Amazon A+ Content + 100-Zeichen Alt-Text-SEO:** 5-Modul-Bauplan (`970×300` & `970×600 px`), Realitäts-Check gegen das Buch und gezieltes 100-Zeichen-Alt-Text-Hacking pro Bild.
+- **Profi-Amazon-Ads-Architektur (`rpc_optimizer_cli.py`):**
+  - **Single Keyword Campaigns (SKC) + Placement-Multiplier-Hacking** (`0,14–0,18 €` Basis + `+250–350 %` Top-of-Search bei *Nur senken*)
+  - **0,10-€-Staubsauger (Catch-All)** für alle Buchformate, **4-Wege-Auto-Spaltung**, **Category-Refinement-Sniper** (`Preis ≥ eigen` & `0–3 ★`), **Defensiver ASIN-Burggraben** (Format-Upsell & Schutz) & **Also-Bought-Infiltration**
+  - **Deterministische RPC-Mathematik:** $\text{Max-CPC} = \text{Tantieme} \times \text{CVR}$, **-25-%-Bid-Down statt Reflex-Negativ**, **TACoS-Steuerung** & Schutz vor der *Up-and-Down*-Falle und automatischen Event-/Weihnachts-Gebotsregeln!
+- **Wide-Vertrieb & Externer Traffic:** Parallele Strategie aus Amazon KDP + epubli (VLB) + Tolino Media, Buchpreisbindung, KDP-Select-Ausstieg (Tag 90), Canonical-URLs / Search-Find-Buy & 4:5-LinkedIn-PDF-Karussell-Generator.
 
 ---
 

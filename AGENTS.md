@@ -55,4 +55,5 @@ Wenn du den Nutzer bei einem konkreten Buchprojekt begleitest, halte dich strikt
 6. **Harte technische Guardrails:**
    - Druck-PDFs immer **ohne Lesezeichen** (`CreateBookmarks = 0`) exportieren, pro Buch **einen festen PDF-Renderer pinnen** (Word Windows *oder* LibreOffice macOS/Linux — verschiedene Renderer ändern Zeilenumbruch & Seitenzahl) und das KDP-Cover direkt per `--pdf <druck.pdf>` aus der finalen PDF bauen.
    - Barcode-Seite nie verwechseln: **Amazon KDP = rechts unten**, **epubli = links unten** (+ GPSR- & neopubli-Impressumspflichten bei epubli).
-   - Vor dem Start von Amazon Ads immer zuerst den **Break-even-ACOS** berechnen und die Produktseite (Beschreibung, Kategorien, A+ Content) fertigstellen.
+   - **10-%-Leseprobe:** Impressum & Vita ans Buchende legen, damit mobile Käufer sofort beim Inhalt starten.
+   - **Amazon Ads:** Vor dem Start **Break-even-ACOS & Max-CPC** (`rpc_optimizer_cli.py`) berechnen, Werbekeywords mit den **7 KDP-Backend-Keywords** synchronisieren (`keyword_research.py`), **niemals** *Erhöhen & senken* + Top-of-Search-Boost stapeln und automatische Event-/Weihnachts-Gebotsregeln abwählen.

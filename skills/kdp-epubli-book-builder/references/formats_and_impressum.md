@@ -48,4 +48,5 @@
 3. **PDF-Technik:** Alle Schriften eingebettet, keine Transparenzen, `0` PDF-Lesezeichen (`CreateBookmarks = 0`), keine Beschnittmarken im Innenteil.
 4. **Typografie:** Keine am Text klebenden Kastentitel, keine Hurenkinder (Überschrift + 1 Zeile), keine Silbentrennung mitten in Dateinamen/Code.
 5. **Inhalt & Konsistenz:** Titel & Untertitel zeichengenau gleich auf Cover, Titelei und Plattform; alle Abbildungs-, Tabellen- und Abschnittsverweise gültig; keine KI-Meta-Kommentare; alle URLs erreichbar (HTTP 200).
-6. **Preisbindung (DE):** Bruttopreis des Taschenbuchs bei KDP und epubli auf den Cent identisch! (Nettopreis bei KDP DE = `Brutto / 1,07`, z. B. `19,99 € / 1,07 = 18,68 €`).
+6. **10-%-Leseprobe prüfen:** Erste ~10 % der finalen Druck-PDF und EPUB-Datei prüfen — startet der eigentliche Problem-Hook/Mehrwert möglichst früh (Impressum & Autorenvita idealerweise ans Buchende geschoben)?
+7. **Preisbindung (DE):** Bruttopreis des Taschenbuchs bei KDP und epubli auf den Cent identisch! (Nettopreis bei KDP DE = `Brutto / 1,07`, z. B. `19,99 € / 1,07 = 18,68 €`).

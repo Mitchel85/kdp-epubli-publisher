@@ -55,4 +55,5 @@ jobs:
           python ../../skills/kdp-epubli-book-builder/scripts/build_manuscript.py --config book_config.json
           python ../../skills/kdp-epubli-book-builder/scripts/build_print_docx.py --config book_config.json --format kdp
           python ../../skills/kdp-epubli-book-builder/scripts/build_epub.py --config book_config.json
+          python ../../skills/kdp-epubli-marketing/scripts/rpc_optimizer_cli.py calc --price 19.99 --royalty 8.40 --base-bid 0.15 --tos-pct 350 --ad-spend 10 --total-sales 80
           ls -la build/
