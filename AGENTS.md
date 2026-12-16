@@ -7,7 +7,7 @@ Diese Anweisung richtet sich **generisch an jeden KI-Coding- oder Schreib-Agente
 ## 1. Was dieses Repository enthält
 Ein **themenneutrales Self-Publishing-Paket** nach dem offenen `SKILL.md`-Standard (+ natives Antigravity-Plugin via `plugin.json`):
 - `skills/kdp-epubli-book-builder/` — Buchkonzept, **Buch-Abhängigkeitsgraph** (`book_graph.example.json` + `graph_tool.py`), Markdown-Manuskript, Lektorat/Preflight, **Amazon KDP** (Taschenbuch 6×9, Hardcover, Kindle EPUB 3) und **epubli** (DIN A5 Softcover für VLB / Buchhandel).
-- `skills/kdp-epubli-marketing/` — **Amazon A+ Content** (5 Module), **Amazon Ads** (Break-even-ACOS, 3-Stufen-Gebote, TACOS, 10-Tage-Evaluation), **Wide-Vertrieb** (epubli / VLB / Tolino / Buchpreisbindung) & **LinkedIn-4:5-PDF-Karussell**.
+- `skills/kdp-epubli-marketing/` — **Objektive Keyword-Recherche** (`keyword_research.py`), **Amazon A+ Content** (5 Module + 100-Zeichen Alt-Text-SEO), **Profi-Amazon-Ads** (`rpc_optimizer_cli.py`, SKC + Placement-Multiplier, Staubsauger, 4-Wege-Auto, Category Sniper, Defensiver Burggraben, Also-Bought, Bid-Down & TACoS), **Wide-Vertrieb** (epubli / VLB / Tolino / Buchpreisbindung) & **LinkedIn-4:5-PDF-Karussell**.
 - `rules/AGENTS.md` — kompakte, immer-aktive Routing- und Sicherheitsregeln für Antigravity-Plugins.
 - `scripts/install.ps1` / `scripts/install.sh` — 1-Befehl-Installer & Updater inkl. Systemcheck.
 
